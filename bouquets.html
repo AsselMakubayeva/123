@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Готовые букеты — Floral Atelier</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="bouquets.html">
+<header id="site-header" class="site-header"></header>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Главная</a> / Готовые букеты</div>
+    <h1>Готовые букеты</h1>
+    <p>Кураторские подборки, которые можно заказать как есть или открыть в конструкторе и доработать под себя.</p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="grid grid-3" id="readyGrid"></div>
+  </div>
+</section>
+
+<footer id="site-footer" class="site-footer"></footer>
+<script src="js/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+function cardHTML(b){
+  return `<div class="bouquet-card" id="${b.id}">
+    <div class="thumb">${bouquetCollage(b.composition, b.wrap)}</div>
+    <div class="body">
+      <div class="tags">${b.tags.map(t=>`<span>${t}</span>`).join("")}</div>
+      <h3>${b.name}</h3>
+      <p>${b.desc}</p>
+      <div class="row">
+        <span class="price">${money(b.price)}</span>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-sm btn-ghost" data-cart="${b.id}">В корзину</button>
+          <a class="btn btn-sm btn-primary" href="constructor.html?bouquet=${b.id}">Настроить</a>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+document.getElementById("readyGrid").innerHTML = READY_BOUQUETS.map(cardHTML).join("");
+document.getElementById("readyGrid").addEventListener("click", e=>{
+  const btn = e.target.closest("[data-cart]"); if(!btn) return;
+  const b = READY_BOUQUETS.find(x=>x.id===btn.dataset.cart);
+  addToCart({type:"ready", title:b.name, price:b.price, qty:1, meta:b.tags.join(", ")});
+});
+if(location.hash){
+  const el = document.querySelector(location.hash);
+  if(el) setTimeout(()=>el.scrollIntoView({behavior:"smooth", block:"center"}), 200);
+}
+</script>
+</body>
+</html>

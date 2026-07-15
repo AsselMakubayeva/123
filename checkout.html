@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оформление доставки — Floral Atelier</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="checkout.html">
+<header id="site-header" class="site-header"></header>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Главная</a> / <a href="cart.html">Корзина</a> / Оформление</div>
+    <h1>Доставка и оплата</h1>
+  </div>
+</div>
+
+<section id="checkoutSection">
+  <div class="container">
+    <div class="cart-layout">
+      <div>
+        <div class="constructor-panel">
+          <h4>Получатель и адрес</h4>
+          <div class="form-grid">
+            <div class="form-field"><label>Имя получателя</label><input type="text" id="fName" placeholder="Как к нему обращаться"></div>
+            <div class="form-field"><label>Телефон</label><input type="tel" id="fPhone" placeholder="+7 (___) ___-__-__"></div>
+            <div class="form-field full"><label>Адрес доставки</label><input type="text" id="fAddress" placeholder="Город, улица, дом, квартира"></div>
+            <div class="form-field"><label>Дата доставки</label><input type="date" id="fDate"></div>
+            <div class="form-field"><label>Интервал</label>
+              <select id="fSlot"><option>9:00–12:00</option><option>12:00–15:00</option><option>15:00–18:00</option><option>18:00–21:00</option><option>Ко времени</option></select>
+            </div>
+            <div class="form-field full"><label>Комментарий курьеру</label><textarea id="fComment" placeholder="Домофон, этаж, пожелания"></textarea></div>
+          </div>
+          <label class="check-row"><input type="checkbox" id="fAnon"> Анонимная доставка (без указания отправителя)</label>
+        </div>
+
+        <div class="constructor-panel" style="margin-top:18px">
+          <h4>Оплата</h4>
+          <div class="pay-opts">
+            <label class="pay-opt active"><input type="radio" name="pay" checked> Картой онлайн</label>
+            <label class="pay-opt"><input type="radio" name="pay"> Картой курьеру</label>
+            <label class="pay-opt"><input type="radio" name="pay"> Kaspi Pay</label>
+            <label class="pay-opt"><input type="radio" name="pay"> Наличными</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <h4 style="margin-bottom:10px">Ваш заказ</h4>
+        <div id="orderMini"></div>
+        <div class="summary-total"><span>Итого</span><strong id="checkoutTotal">0 ₸</strong></div>
+        <button class="btn btn-primary btn-block" id="placeOrderBtn">Оформить заказ</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="site-footer" class="site-footer"></footer>
+<script src="js/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.querySelectorAll(".pay-opt").forEach(p=>p.addEventListener("click", ()=>{
+  document.querySelectorAll(".pay-opt").forEach(x=>x.classList.remove("active"));
+  p.classList.add("active"); p.querySelector("input").checked = true;
+}));
+
+function renderOrder(){
+  const cart = readCart();
+  const total = cart.reduce((s,i)=>s+i.price*i.qty,0) + (cart.length?1000:0);
+  document.getElementById("orderMini").innerHTML = cart.map(i=>`
+    <div class="summary-row"><span>${i.title} × ${i.qty}</span><strong>${money(i.price*i.qty)}</strong></div>`).join("")
+    + `<div class="summary-row"><span>Доставка</span><strong>${cart.length?"1 000 ₸":"0 ₸"}</strong></div>`;
+  document.getElementById("checkoutTotal").textContent = money(total);
+  document.getElementById("placeOrderBtn").disabled = cart.length===0;
+}
+renderOrder();
+
+document.getElementById("placeOrderBtn").addEventListener("click", ()=>{
+  const cart = readCart();
+  if(cart.length===0) return;
+  if(!document.getElementById("fName").value || !document.getElementById("fPhone").value || !document.getElementById("fAddress").value){
+    showToast("Заполните имя, телефон и адрес доставки");
+    return;
+  }
+  const orderCode = "FA-" + Math.floor(100000+Math.random()*899999);
+  writeCart([]);
+  document.getElementById("checkoutSection").innerHTML = `<div class="container">
+    <div class="order-confirm">
+      ${ICONS.check.replace('stroke-width="1.8"','stroke-width="1.4"')}
+      <h2>Заказ принят!</h2>
+      <p>Мы отправили подтверждение на указанный телефон. Курьер свяжется с вами перед доставкой.</p>
+      <div class="code">№ ${orderCode}</div>
+      <div><a href="index.html" class="btn btn-primary">На главную</a></div>
+    </div>
+  </div>`;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Праздничные подборки — Floral Atelier</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="holidays.html">
+<header id="site-header" class="site-header"></header>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Главная</a> / Праздничные подборки</div>
+    <h1>Букеты под повод</h1>
+    <p>Выберите событие — получите палитру, стиль оформления и готовые букеты, которые можно сразу доработать.</p>
+  </div>
+</div>
+
+<section style="padding-bottom:0">
+  <div class="container">
+    <div class="holiday-nav" id="holidayNav"></div>
+  </div>
+</section>
+
+<div id="holidaySections"></div>
+
+<footer id="site-footer" class="site-footer"></footer>
+<script src="js/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.getElementById("holidayNav").innerHTML = HOLIDAYS.map(h=>`<a href="#${h.slug}">${h.name}</a>`).join("");
+
+function bouquetMini(b){
+  return `<div class="bouquet-card">
+    <div class="thumb">${bouquetCollage(b.composition, b.wrap)}</div>
+    <div class="body">
+      <h3>${b.name}</h3><p>${b.desc}</p>
+      <div class="row"><span class="price">${money(b.price)}</span>
+        <a class="btn btn-sm btn-primary" href="constructor.html?bouquet=${b.id}">Настроить</a>
+      </div>
+    </div>
+  </div>`;
+}
+
+document.getElementById("holidaySections").innerHTML = HOLIDAYS.map((h,idx)=>{
+  const bs = h.bouquets.map(id=>READY_BOUQUETS.find(x=>x.id===id)).filter(Boolean);
+  return `<section class="holiday-section" id="${h.slug}" style="background:${h.bg}">
+    <div class="container">
+      <div class="holiday-banner">
+        <div>
+          <div class="eyebrow">${h.name}</div>
+          <h2>${h.banner}</h2>
+          <p>${h.text}</p>
+          <div class="palette">${h.palette.map(c=>`<span style="background:${c}"></span>`).join("")}</div>
+          <div style="margin-top:20px"><a class="btn btn-outline btn-sm" href="catalog.html">Смотреть цветы к событию</a></div>
+        </div>
+        ${bouquetCollage(bs[0]?bs[0].composition:[], h.palette[0])}
+      </div>
+      <div class="grid grid-3">${bs.map(bouquetMini).join("")}</div>
+    </div>
+  </section>`;
+}).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Подбор букета по знаку зодиака — Floral Atelier</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="zodiac.html">
+<header id="site-header" class="site-header"></header>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Главная</a> / По знаку зодиака</div>
+    <h1>Подбор по дате рождения</h1>
+    <p>Введите дату рождения получателя — покажем характер знака, палитру и три готовых варианта букета. Это вдохновляющая персонализация, а не научный факт.</p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="zodiac-form">
+      <div class="eyebrow" style="justify-content:center">Дата рождения получателя</div>
+      <input type="date" id="birthDate">
+      <button class="btn btn-primary btn-block" id="findSignBtn">Подобрать букет</button>
+    </div>
+
+    <div class="zodiac-result" id="zodiacResult" style="display:none"></div>
+
+    <div class="section-head">
+      <div class="eyebrow">Все знаки</div>
+      <h2>Или выберите знак сразу</h2>
+    </div>
+    <div class="zodiac-grid" id="zodiacGrid"></div>
+  </div>
+</section>
+
+<footer id="site-footer" class="site-footer"></footer>
+<script src="js/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+function showSign(sign){
+  const z = ZODIAC.find(x=>x.sign===sign);
+  if(!z) return;
+  const bs = z.bouquets.map(id=>READY_BOUQUETS.find(x=>x.id===id)).filter(Boolean);
+  const third = READY_BOUQUETS.find(b=>!z.bouquets.includes(b.id));
+  const all = [...bs, third].filter(Boolean).slice(0,3);
+  const el = document.getElementById("zodiacResult");
+  el.style.display = "block";
+  el.innerHTML = `
+    <div class="zodiac-card">
+      ${bouquetCollage(all[0]?all[0].composition:[], z.palette[0])}
+      <div>
+        <div class="eyebrow">${z.sign}</div>
+        <h2>Характер: ${z.trait}</h2>
+        <p>Рекомендуемые цветы: ${z.flowers.join(", ")}. Палитра подобрана в оттенках, которые традиционно ассоциируются с этим знаком.</p>
+        <div class="zodiac-palette">${z.palette.map(c=>`<span style="background:${c}"></span>`).join("")}</div>
+        <a class="btn btn-primary" href="constructor.html?zodiac=${encodeURIComponent(z.sign)}">Собрать в конструкторе</a>
+      </div>
+    </div>
+    <div class="grid grid-3">${all.map(b=>`
+      <div class="bouquet-card">
+        <div class="thumb">${bouquetCollage(b.composition,b.wrap)}</div>
+        <div class="body"><h3>${b.name}</h3><p>${b.desc}</p>
+          <div class="row"><span class="price">${money(b.price)}</span><a class="btn btn-sm btn-primary" href="constructor.html?bouquet=${b.id}">Настроить</a></div>
+        </div>
+      </div>`).join("")}</div>
+  `;
+  el.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+document.getElementById("findSignBtn").addEventListener("click", ()=>{
+  const val = document.getElementById("birthDate").value;
+  if(!val){ showToast("Укажите дату рождения"); return; }
+  const d = new Date(val+"T00:00:00");
+  const sign = getZodiacSign(d.getMonth()+1, d.getDate());
+  if(sign) showSign(sign.sign);
+});
+
+document.getElementById("zodiacGrid").innerHTML = ZODIAC.map(z=>`
+  <button class="zodiac-mini" data-sign="${z.sign}">
+    <svg viewBox="0 0 24 24" fill="none" stroke="${z.palette[0]}" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 12a4 4 0 1 1 8 0 4 4 0 0 1-8 0z"/></svg>
+    ${z.sign}
+  </button>`).join("");
+document.getElementById("zodiacGrid").addEventListener("click", e=>{
+  const btn = e.target.closest("[data-sign]"); if(!btn) return;
+  showSign(btn.dataset.sign);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Корзина — Floral Atelier</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="cart.html">
+<header id="site-header" class="site-header"></header>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Главная</a> / Корзина</div>
+    <h1>Корзина</h1>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="cart-layout">
+      <div id="cartItems"></div>
+      <div class="summary-box" id="cartSummary">
+        <div class="summary-row"><span>Товары</span><strong id="sumItems">0 ₸</strong></div>
+        <div class="promo-row">
+          <input type="text" placeholder="Промокод">
+          <button class="btn btn-ghost btn-sm">Применить</button>
+        </div>
+        <div class="summary-row"><span>Доставка</span><strong>от 1 000 ₸</strong></div>
+        <div class="summary-total"><span>Итого</span><strong id="sumTotal">0 ₸</strong></div>
+        <a href="checkout.html" class="btn btn-primary btn-block" id="toCheckout">Перейти к оформлению</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="site-footer" class="site-footer"></footer>
+<script src="js/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+function render(){
+  const cart = readCart();
+  const wrap = document.getElementById("cartItems");
+  if(cart.length===0){
+    wrap.innerHTML = `<div class="empty-state">
+      ${ICONS.cart.replace('stroke-width="1.8"','stroke="#B26C74" stroke-width="1.4"')}
+      <h3>Корзина пуста</h3>
+      <p style="color:var(--text-muted)">Соберите букет в конструкторе или выберите готовый вариант.</p>
+      <a class="btn btn-primary" href="constructor.html">Собрать букет</a>
+    </div>`;
+  } else {
+    wrap.innerHTML = cart.map((it,idx)=>`
+      <div class="cart-item">
+        <div class="ic">${flowerIcon("розы","#D9A0A6",{stem:false})}</div>
+        <div class="info">
+          <h4>${it.title}</h4>
+          <p>${it.meta||""}</p>
+          <div class="row">
+            <div class="qty-ctrl">
+              <button data-dec="${idx}">−</button><span>${it.qty}</span><button data-inc="${idx}">+</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px">
+              <strong>${money(it.price*it.qty)}</strong>
+              <a href="#" class="remove-link" data-remove="${idx}">Удалить</a>
+            </div>
+          </div>
+        </div>
+      </div>`).join("");
+  }
+  const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById("sumItems").textContent = money(total);
+  document.getElementById("sumTotal").textContent = money(total>0?total+1000:0);
+  document.getElementById("toCheckout").classList.toggle("btn", true);
+  if(cart.length===0) document.getElementById("toCheckout").setAttribute("aria-disabled","true");
+}
+document.getElementById("cartItems").addEventListener("click", e=>{
+  const inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]"), rem = e.target.closest("[data-remove]");
+  const cart = readCart();
+  if(inc){ cart[+inc.dataset.inc].qty++; writeCart(cart); render(); }
+  if(dec){ const i=+dec.dataset.dec; cart[i].qty=Math.max(1,cart[i].qty-1); writeCart(cart); render(); }
+  if(rem){ e.preventDefault(); removeFromCartAt(+rem.dataset.remove); render(); }
+});
+render();
+</script>
+</body>
+</html>

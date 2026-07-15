@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floral Atelier — соберите свой букет онлайн</title>
+<meta name="description" content="Floral Atelier — интерактивный конструктор букетов: выбирайте цветы, меняйте состав и видьте цену в реальном времени.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="index.html">
+
+<header id="site-header" class="site-header"></header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-copy">
+      <div class="eyebrow">Букет как конструктор</div>
+      <h1>Соберите <em>свой</em> букет — и увидьте его до заказа</h1>
+      <p class="lead">Выбирайте цветы из каталога, меняйте состав и упаковку — композиция и цена обновляются сразу, в реальном времени.</p>
+      <div class="hero-actions">
+        <a href="constructor.html" class="btn btn-primary">Собрать свой букет</a>
+        <a href="catalog.html" class="btn btn-outline">Смотреть каталог</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>5 000+</strong><span>позиций в каталоге</span></div>
+        <div><strong>12</strong><span>зодиакальных подборок</span></div>
+        <div><strong>2–4 ч</strong><span>доставка по городу</span></div>
+      </div>
+    </div>
+    <div class="hero-art" id="heroArt"></div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Быстрый старт</div>
+      <h2>С чего начнём?</h2>
+    </div>
+    <div class="quickpicks">
+      <a class="quickpick" href="holidays.html">${ICONS_PLACEHOLDER_gift}<strong>По поводу</strong><span>день рождения, свадьба…</span></a>
+      <a class="quickpick" href="catalog.html">${ICONS_PLACEHOLDER_sparkle}<strong>По цвету</strong><span>подбор оттенка</span></a>
+      <a class="quickpick" href="catalog.html">${ICONS_PLACEHOLDER_leaf}<strong>По бюджету</strong><span>от 4 000 ₸</span></a>
+      <a class="quickpick" href="bouquets.html">${ICONS_PLACEHOLDER_ribbon}<strong>Получателю</strong><span>готовые подборки</span></a>
+      <a class="quickpick" href="zodiac.html">${ICONS_PLACEHOLDER_calendar}<strong>По дате рождения</strong><span>подбор по знаку зодиака</span></a>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--surface-soft)">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Как это работает</div>
+      <h2>От идеи до доставки — 4 шага</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="num">01</span><h3>Выберите основу</h3><p>Размер, бюджет или стиль будущего букета.</p></div>
+      <div class="step"><span class="num">02</span><h3>Добавьте цветы</h3><p>Цена и композиция обновляются сразу же.</p></div>
+      <div class="step"><span class="num">03</span><h3>Оформите подачу</h3><p>Упаковка, лента, открытка и дополнения.</p></div>
+      <div class="step"><span class="num">04</span><h3>Укажите доставку</h3><p>Адрес, время и способ оплаты.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Бестселлеры</div>
+      <h2>Букеты, которые заказывают чаще всего</h2>
+    </div>
+    <div class="grid grid-3" id="bestsellersGrid"></div>
+  </div>
+</section>
+
+<section style="background:var(--surface-sage)">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Сезон</div>
+      <h2>Сезонные цветы этой недели</h2>
+      <p>Пионы, тюльпаны и другие позиции с наилучшим соотношением свежести и цены.</p>
+    </div>
+    <div class="grid grid-4" id="seasonalGrid"></div>
+    <div class="text-center" style="margin-top:28px">
+      <a href="catalog.html" class="btn btn-outline">Весь каталог</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Праздники</div>
+      <h2>Готовые подборки к важным датам</h2>
+    </div>
+    <div class="grid grid-4" id="holidayTeaser"></div>
+  </div>
+</section>
+
+<section style="background:var(--surface-soft)">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Отзывы</div>
+      <h2>Что говорят те, кто уже собрал букет</h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="testi"><div class="stars">★★★★★</div><p>«Собрала букет за 5 минут и сразу увидела, как он будет выглядеть — идеально совпало с ожиданиями».</p><div class="who"><div class="avatar">А</div><div><strong>Айгерим</strong><span>Астана</span></div></div></div>
+      <div class="testi"><div class="stars">★★★★★</div><p>«Понравилось, что можно заменить цветок, если он не в наличии — не пришлось звонить оператору».</p><div class="who"><div class="avatar">М</div><div><strong>Марат</strong><span>Астана</span></div></div></div>
+      <div class="testi"><div class="stars">★★★★★</div><p>«Подбор по знаку зодиака — приятный бонус, выбрала букет маме на день рождения именно так».</p><div class="who"><div class="avatar">Д</div><div><strong>Дана</strong><span>Астана</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Вопросы</div>
+      <h2>Частые вопросы</h2>
+    </div>
+    <div style="max-width:720px;margin:0 auto" id="faqList"></div>
+  </div>
+</section>
+
+<footer id="site-footer" class="site-footer"></footer>
+
+<script src="js/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+// заменяем плейсхолдеры быстрого выбора на реальные svg-иконки
+document.querySelectorAll(".quickpick").forEach((el,i)=>{
+  const icons=[ICONS.gift,ICONS.sparkle,ICONS.leaf,ICONS.ribbon,ICONS.calendar];
+  el.innerHTML = el.innerHTML.replace(/\$\{ICONS_PLACEHOLDER_\w+\}/, icons[i]);
+});
+
+document.getElementById("heroArt").innerHTML = bouquetCollage(
+  [{category:"розы",color:"#B23A48",count:5},{category:"пионы",color:"#E3A0AE",count:3},{category:"зелень",color:"#6E8C63",count:3}],
+  "#F3EBE0"
+);
+
+function bouquetCardHTML(b){
+  return `<a class="bouquet-card" href="bouquets.html#${b.id}">
+    <div class="thumb">${bouquetCollage(b.composition, b.wrap)}</div>
+    <div class="body">
+      <div class="tags">${b.tags.map(t=>`<span>${t}</span>`).join("")}</div>
+      <h3>${b.name}</h3>
+      <p>${b.desc}</p>
+      <div class="row"><span class="price">${money(b.price)}</span><span class="btn btn-sm btn-ghost">Настроить</span></div>
+    </div>
+  </a>`;
+}
+document.getElementById("bestsellersGrid").innerHTML = READY_BOUQUETS.slice(0,3).map(bouquetCardHTML).join("");
+document.getElementById("holidayTeaser").innerHTML = HOLIDAYS.slice(0,4).map(h=>`
+  <a class="quickpick" href="holidays.html#${h.slug}">
+    <div style="display:flex;gap:4px;justify-content:center;margin-bottom:10px">${h.palette.slice(0,3).map(c=>`<span style="width:16px;height:16px;border-radius:50%;background:${c};display:inline-block;border:1px solid var(--line)"></span>`).join("")}</div>
+    <strong>${h.name}</strong><span>${h.text.slice(0,34)}…</span>
+  </a>`).join("");
+
+function flowerCardHTML(f){
+  return `<div class="flower-card">
+    <div class="thumb">
+      ${!f.available ? '<span class="badge out">Нет в наличии</span>' : ''}
+      ${flowerIcon(f.category, f.colorHex)}
+    </div>
+    <div class="body">
+      <span class="cat">${f.category}</span>
+      <h3>${f.name}</h3>
+      <div class="meta"><span>${f.color}</span><span>${f.season}</span></div>
+      <div class="row">
+        <div class="price">${money(f.price)}<span>за стебель</span></div>
+        <button class="btn btn-sm btn-primary" data-add="${f.id}" ${!f.available?'disabled':''}>+ В букет</button>
+      </div>
+    </div>
+  </div>`;
+}
+const seasonal = CATALOG.filter(f=>f.available).slice(20,28);
+document.getElementById("seasonalGrid").innerHTML = seasonal.slice(0,4).map(flowerCardHTML).join("");
+document.getElementById("seasonalGrid").addEventListener("click", e=>{
+  const btn = e.target.closest("[data-add]");
+  if(!btn) return;
+  const f = CATALOG.find(x=>x.id==btn.dataset.add);
+  addToCart({type:"single", title:f.name, price:f.price, qty:1, meta:`${f.category} · ${f.color}`});
+});
+
+const FAQ = [
+  {q:"Как быстро доставите букет?", a:"По Астане — от 2 до 4 часов после подтверждения заказа. Доступна доставка ко времени."},
+  {q:"Можно ли заменить цветок в букете?", a:"Да, в конструкторе можно заменить любой цветок на похожий по цене, цвету или форме."},
+  {q:"Что если нужного цветка нет в наличии?", a:"Система предложит замену автоматически ещё на этапе сборки букета."},
+  {q:"Можно ли оформить анонимную доставку?", a:"Да, на шаге оформления заказа отметьте опцию «анонимная доставка»."}
+];
+document.getElementById("faqList").innerHTML = FAQ.map(f=>`
+  <div class="faq-item"><button class="faq-q">${f.q}${ICONS.plus}</button><div class="faq-a"><p>${f.a}</p></div></div>
+`).join("");
+initFaq();
+</script>
+</body>
+</html>

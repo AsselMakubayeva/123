@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контакты и доставка — Floral Atelier</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contacts.html">
+<header id="site-header" class="site-header"></header>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Главная</a> / Контакты</div>
+    <h1>Контакты и доставка</h1>
+    <p>Мы на связи каждый день с 8:00 до 22:00.</p>
+  </div>
+</div>
+
+<section id="delivery">
+  <div class="container contact-grid">
+    <div>
+      <div class="contact-card">${"svg-map"}<div><h4>Адрес мастерской</h4><p>Астана, ул. Кенесары, 15</p></div></div>
+      <div class="contact-card">${"svg-phone"}<div><h4>Телефон</h4><p>+7 (700) 123-45-67</p></div></div>
+      <div class="contact-card">${"svg-mail"}<div><h4>Почта</h4><p>hello@floral-atelier.kz</p></div></div>
+      <div class="contact-card">${"svg-truck"}<div><h4>Доставка</h4><p>По Астане — от 2 до 4 часов, доставка ко времени и в другие города Казахстана по согласованию.</p></div></div>
+    </div>
+    <div class="map-embed">
+      <iframe src="https://www.google.com/maps?q=Astana%20Kenesary%2015&output=embed" loading="lazy" title="Карта"></iframe>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:var(--surface-soft)">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Вопросы</div>
+      <h2>Доставка, оплата и заказы</h2>
+    </div>
+    <div style="max-width:720px;margin:0 auto" id="faqList2"></div>
+  </div>
+</section>
+
+<footer id="site-footer" class="site-footer"></footer>
+<script src="js/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.querySelectorAll(".contact-card").forEach((c,i)=>{
+  const icons=[ICONS.map,ICONS.phone,ICONS.mail,ICONS.truck];
+  c.innerHTML = c.innerHTML.replace(/\$\{"svg-\w+"\}/, icons[i]);
+});
+const FAQ2 = [
+  {q:"Как оплатить заказ?", a:"Онлайн картой на сайте, через Kaspi Pay, картой курьеру или наличными при получении."},
+  {q:"Можно ли изменить заказ после оформления?", a:"Да, свяжитесь с нами по телефону в течение часа после оформления — состав и адрес можно скорректировать."},
+  {q:"Работаете ли вы с корпоративными клиентами?", a:"Да, для регулярных поздравлений сотрудников и партнёров доступны отдельные условия — напишите на почту."},
+  {q:"Что делать, если букет не понравился?", a:"Свяжитесь с нами в течение 24 часов — предложим замену или возврат согласно условиям сервиса."}
+];
+document.getElementById("faqList2").innerHTML = FAQ2.map(f=>`
+  <div class="faq-item"><button class="faq-q">${f.q}${ICONS.plus}</button><div class="faq-a"><p>${f.a}</p></div></div>
+`).join("");
+initFaq();
+</script>
+</body>
+</html>
